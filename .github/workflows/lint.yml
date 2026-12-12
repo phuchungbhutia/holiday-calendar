@@ -12,5 +12,5 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - run: python -m py_compile $(find . -name '*.py' -not -path './__pycache__/*')
-      - run:       - run: python holiday_calendar.py
-      - run:       - run: test -f output/sikkim_holidays.ics && grep -q '^BEGIN:VCALENDAR' output/sikkim_holidays.ics && test "$(grep -c '^BEGIN:VEVENT' output/sikkim_holidays.ics)" = "4" && grep -q '^PRODID:' output/sikkim_holidays.ics
+      - run: python holiday_calendar.py
+      - run: test -f output/sikkim_holidays.ics && grep -q '^BEGIN:VCALENDAR' output/sikkim_holidays.ics && test "$(grep -c '^BEGIN:VEVENT' output/sikkim_holidays.ics)" = "4" && grep -q '^PRODID:' output/sikkim_holidays.ics
