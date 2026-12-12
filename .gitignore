@@ -10,3 +10,10 @@ __pycache__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Added by repo audit (2026-12-12)
+.env
+venv/
+.venv/
+*.log
+output/*.ics
