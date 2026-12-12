@@ -20,18 +20,12 @@ def create_ics(holidays, filename=None):
     if parent:
         os.makedirs(parent, exist_ok=True)
     stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    with open(filename, "w", encoding="utf-8", newline="
-") as file:
-        file.write("BEGIN:VCALENDAR
-")
-        file.write("VERSION:2.0
-")
-        file.write("PRODID:-//holiday-calendar//EN
-")
-        file.write("CALSCALE:GREGORIAN
-")
-        file.write("METHOD:PUBLISH
-")
+    with open(filename, "w", encoding="utf-8", newline="\n") as file:
+        file.write("BEGIN:VCALENDAR\n")
+        file.write("VERSION:2.0\n")
+        file.write("PRODID:-//holiday-calendar//EN\n")
+        file.write("CALSCALE:GREGORIAN\n")
+        file.write("METHOD:PUBLISH\n")
         for holiday in holidays:
             name = holiday["name"]
             date = holiday["date"]
@@ -41,24 +35,15 @@ def create_ics(holidays, filename=None):
             start_date = start.strftime("%Y%m%d")
             end_date = end.strftime("%Y%m%d")
             uid = name.lower().replace(" ", "-") + "-" + start_date + "@holiday-calendar"
-            file.write("BEGIN:VEVENT
-")
-            file.write(f"UID:{uid}
-")
-            file.write(f"DTSTAMP:{stamp}
-")
-            file.write(f"SUMMARY:{name}
-")
-            file.write(f"DTSTART;VALUE=DATE:{start_date}
-")
-            file.write(f"DTEND;VALUE=DATE:{end_date}
-")
-            file.write(f"DESCRIPTION:{description}
-")
-            file.write("END:VEVENT
-")
-        file.write("END:VCALENDAR
-")
+            file.write("BEGIN:VEVENT\n")
+            file.write(f"UID:{uid}\n")
+            file.write(f"DTSTAMP:{stamp}\n")
+            file.write(f"SUMMARY:{name}\n")
+            file.write(f"DTSTART;VALUE=DATE:{start_date}\n")
+            file.write(f"DTEND;VALUE=DATE:{end_date}\n")
+            file.write(f"DESCRIPTION:{description}\n")
+            file.write("END:VEVENT\n")
+        file.write("END:VCALENDAR\n")
     print(f"ICS file '{filename}' created successfully!")
 
 if __name__ == "__main__":
